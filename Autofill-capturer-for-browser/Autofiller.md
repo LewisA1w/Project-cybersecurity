@@ -2,7 +2,7 @@
       ╺┳╸╻ ╻┏━╸   ┏━┓╻ ╻╺┳╸┏━┓┏━╸╻╻  ╻  ┏━╸┏━┓   ┏━╸┏━┓┏━┓╺┳╸╻ ╻┏━┓┏━╸┏━┓
        ┃ ┣━┫┣╸ ╺━╸┣━┫┃ ┃ ┃ ┃ ┃┣╸ ┃┃  ┃  ┣╸ ┣┳┛╺━╸┃  ┣━┫┣━┛ ┃ ┃ ┃┣┳┛┣╸ ┣┳┛
        ╹ ╹ ╹┗━╸   ╹ ╹┗━┛ ╹ ┗━┛╹  ╹┗━╸┗━╸┗━╸╹┗╸   ┗━╸╹ ╹╹   ╹ ┗━┛╹┗╸┗━╸╹┗╸
-                           ``` 
+``` 
 One day,  I am thinking about what type of details that can a website take by just visiting that website. so, I get know about the autofiller-capturerer 
 
 ### **What is Autofill in website ?**
