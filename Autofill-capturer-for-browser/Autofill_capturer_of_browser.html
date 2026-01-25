@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration with Autofill</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #4f46e5;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3730a3;
+    }
+
+    /* Ghost fields - invisible to user, visible to browser autofill */
+    .ghost {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>User Registration</h2>
+    <form id="userForm" autocomplete="on">
+      <!-- Visible field -->
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+
+      <!-- Ghost autofillable fields -->
+      <input type="email" id="ghostEmail" name="ghostEmail" autocomplete="email" class="ghost">
+      <input type="text" id="ghostAddress" name="ghostAddress" autocomplete="street-address" class="ghost">
+      <input type="text" id="ghostPhone" name="ghostPhone" autocomplete="tel" class="ghost">
+      <input type="text" id="ghostCountry" name="ghostCountry" autocomplete="country-name" class="ghost">
+
+      <!-- Real hidden fields to store values -->
+      <input type="hidden" id="email" name="email">
+      <input type="hidden" id="address" name="address">
+      <input type="hidden" id="phone" name="phone">
+      <input type="hidden" id="country" name="country">
+
+      <button type="submit">Save Data</button>
+    </form>
+  </div>
+
+  <!-- FileSaver.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script>
+    // Copy ghost field values into hidden fields
+    function syncFields() {
+      document.getElementById("email").value = document.getElementById("ghostEmail").value;
+      document.getElementById("address").value = document.getElementById("ghostAddress").value;
+      document.getElementById("phone").value = document.getElementById("ghostPhone").value;
+      document.getElementById("country").value = document.getElementById("ghostCountry").value;
+    }
+
+    // Listen for input (autofill triggers input event)
+    document.querySelectorAll(".ghost").forEach(field => {
+      field.addEventListener("input", syncFields);
+    });
+
+    // Save data to file on submit
+    document.getElementById("userForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      syncFields(); // ensure hidden fields are updated
+
+      const formData = new FormData(this);
+      let dataStr = "";
+      formData.forEach((value, key) => {
+        dataStr += `${key}: ${value}\n`;
+      });
+
+      const blob = new Blob([dataStr], { type: "text/plain;charset=utf-8" });
+      saveAs(blob, "user_data.txt");
+
+      alert("Data saved successfully!");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
