@@ -1,0 +1,9 @@
+name: dfsf
+ghostEmail: fdsfsdf@gmai.com
+ghostAddress: dfasdfsdf
+ghostPhone: dsfsdfdsfasdf
+ghostCountry: ram
+email: fdsfsdf@gmai.com
+address: dfasdfsdf
+phone: dsfsdfdsfasdf
+country: America
